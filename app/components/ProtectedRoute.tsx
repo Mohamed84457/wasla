@@ -1,54 +1,61 @@
+"use client";
 
-// "use client";
+import { ReactNode, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
-// import { ReactNode, useEffect } from "react";
-// import { useRouter } from "next/navigation";
+import { useAppSelector } from "../hooks/redux";
+import { Spinner } from "@/components/ui/spinner";
 
-// import { useAppSelector } from "../hooks/redux";
+interface ProtectedRouteProps {
+  children: ReactNode;
+  allowedRoles: string[];
+}
 
-// export default function ProtectedRoute({
-//   children,
-//   allowedRoles,
-// }: {
-//   children: ReactNode;
-//   allowedRoles?: string[];
-// }) {
-//   const router = useRouter();
+export default function ProtectedRoute({
+  children,
+  allowedRoles,
+}: ProtectedRouteProps) {
+  const router = useRouter();
 
-//   const { user, status } = useAppSelector(
-//     (state) => state.auth,
-//   );
+  const { user, isInitialized, isInitializing, isLoading } = useAppSelector(
+    (state) => state.auth,
+  );
 
-//   useEffect(() => {
-//     if (status === "unauthenticated") {
-//       router.replace("/login");
-//       return;
-//     }
+  // No allowedRoles means any authenticated user can access.
+  const hasRoleAccess =
+    !allowedRoles?.length ||
+    allowedRoles.some((role) => user?.roles?.includes(role));
 
-//     if (
-//       status === "authenticated" &&
-//       user &&
-//       allowedRoles &&
-//       !allowedRoles.includes(user.role)
-//     ) {
-//       router.replace("/unauthorized");
-//     }
-//   }, [status, user, allowedRoles, router]);
+  useEffect(() => {
+    // Wait until authentication initialization finishes.
+    if (!isInitialized || isInitializing) return;
 
-//   if (status === "checking") {
-//     return <p className="p-6">Checking your session...</p>;
-//   }
+    // Guest user.
+    if (!user) {
+      router.replace("/login");
+      return;
+    }
 
-//   if (status !== "authenticated" || !user) {
-//     return null;
-//   }
+    // Authenticated, but does not have the required role.
+    if (!hasRoleAccess) {
+      router.replace("/unauthorized");
+    }
+  }, [isInitialized, isInitializing, user, hasRoleAccess, router]);
 
-//   if (
-//     allowedRoles &&
-//     !allowedRoles.includes(user.role)
-//   ) {
-//     return null;
-//   }
+  // Wait for authentication initialization.
+  if (!isInitialized || isInitializing || isLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center gap-3">
+        <Spinner />
+        <span>Checking your session...</span>
+      </div>
+    );
+  }
 
-//   return <>{children}</>;
-// }
+  // Don't render protected content while redirecting.
+  if (!user || !hasRoleAccess) {
+    return null;
+  }
+
+  return <>{children}</>;
+}

@@ -1,15 +1,23 @@
-import axios, {
-  AxiosError,
-  InternalAxiosRequestConfig,
-} from "axios";
+import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
 
-const baseURL = process.env.NEXT_PUBLIC_BACKEND_API_URL;
+import {
+  clearAuthCookies,
+  getAccessToken,
+  getRefreshToken,
+  saveAccessToken,
+  saveRefreshToken,
+} from "./authcookies";
+// types & interfaces
+import { RefreshResponse } from "../types/auth";
 
-if (baseURL) {
+const baseURL = process.env.NEXT_PUBLIC_API_URL;
+
+if (!baseURL) {
   throw new Error("NEXT_PUBLIC_API_URL is not configured");
 }
 
- const api = axios.create({
+// public instance of axios configure to use it
+export const api = axios.create({
   baseURL,
   withCredentials: true,
   headers: {
@@ -17,92 +25,123 @@ if (baseURL) {
   },
 });
 
+// This client does not use the normal api response interceptor.
 const refreshClient = axios.create({
   baseURL,
   withCredentials: true,
+  headers: {
+    "Content-Type": "application/json",
+  },
 });
 
 type RetryConfig = InternalAxiosRequestConfig & {
   _retry?: boolean;
 };
-//add _retry to config
-// {
-//   url: "/services",
-//   method: "get",
-//   _retry: true (not exist by default)
-// }
 
-let refreshPromise: Promise<void> | null = null;//that ensure only one refresh token request if user try to send anther request
-let onUnauthorized: (() => void) | null = null;//this extra function  i can send it to setUnauthorizedHandler . down here if refresh token not valid or expire it send error and call the function you send it , it opetional so it onUnauthorized?.() "."   , like 
-//  setUnauthorizedHandler(() => {
-//   dispatch(sessionExpired());
-// });   
-// this slice remove all user data we call it here 
 
- function setUnauthorizedHandler(
-  handler: () => void,
-) {
-  onUnauthorized = handler;
+
+// Avoid multiple simultaneous refresh requests.
+let refreshPromise: Promise<string> | null = null;
+
+// Lets the Redux provider clear auth state without importing
+// the Redux store into this file.
+type SessionExpiredHandler = (() => void) | null;
+
+let sessionExpiredHandler: SessionExpiredHandler = null;
+
+export function setSessionExpiredHandler(handler: SessionExpiredHandler) {
+  sessionExpiredHandler = handler;
 }
 
+// 1. Attach the current access token to every normal request.
+api.interceptors.request.use((config) => {
+  const accessToken = getAccessToken();
+
+  if (accessToken) {
+    config.headers.set("Authorization", `Bearer ${accessToken}`);
+  }
+
+  return config;
+});
+
+function shouldSkipRefresh(url = ""): boolean {
+  const excludedPaths = [
+    "/login",
+    "/register",
+    "/refresh",
+    "/reset-password",
+    "/forgot-password",
+    "/logout",
+  ];
+
+  return excludedPaths.some((path) => url.includes(path));
+}
+
+async function requestNewAccessToken(): Promise<string> {
+  const refreshToken = getRefreshToken();
+
+  if (!refreshToken) {
+    throw new Error("No refresh token is available");
+  }
+
+  // The example backend expects the refresh token in the body.
+  // Change this to match your backend's contract.
+  const { data } = await refreshClient.post<RefreshResponse>("/api/Auth/refresh-token", {
+    refreshToken,
+  });
+
+  if (!data.accessToken) {
+    throw new Error("Refresh response has no access token");
+  }
+
+  saveAccessToken(data.accessToken);
+  saveRefreshToken(data.refreshToken);
+
+  // Some APIs rotate refresh tokens; others don't.
+  if (data.refreshToken) {
+    saveRefreshToken(data.refreshToken);
+  }
+
+  return data.accessToken;
+}
+
+// 2. If a request receives 401, try refreshing the access token.
 api.interceptors.response.use(
-  (response) => response,//if request success return it 
+  (response) => response,
 
-//   if request faild show if it anther error of 401 or related to token , so not make refresh token and return error
   async (error: AxiosError) => {
-    const originalRequest = error.config as
-      | RetryConfig
-      | undefined;
-
-    if (!originalRequest || error.response?.status !== 401) {
-      return Promise.reject(error);
-    }
-
-    const url = originalRequest.url ?? "";
-
-    // Do not refresh recursively for these endpoints.
-    const excludedEndpoints = [
-      "/auth/login",
-      "/auth/refresh",
-      "/auth/logout",
-    ];
+    const originalRequest = error.config as RetryConfig | undefined;
 
     if (
-      excludedEndpoints.some((endpoint) =>
-        url.includes(endpoint)
-      ) ||
-      originalRequest._retry//check if it call once then do not call it again  
+      error.response?.status !== 401 ||
+      !originalRequest ||
+      originalRequest._retry ||
+      shouldSkipRefresh(originalRequest.url)
     ) {
       return Promise.reject(error);
     }
 
-    originalRequest._retry = true;//this know the request call once and if it fail again after refresh that mean 
-    // the refresh token expire or not valid
+    originalRequest._retry = true;
 
     try {
-      // If several requests fail simultaneously, share
-      // one refresh request instead of sending many.
       if (!refreshPromise) {
-        refreshPromise = refreshClient
-          .post("/auth/refresh")
-          .then(() => undefined)
-          .finally(() => {
-            refreshPromise = null;
-          });
+        refreshPromise = requestNewAccessToken().finally(() => {
+          refreshPromise = null;
+        });
       }
 
-      await refreshPromise;
+      const newAccessToken = await refreshPromise;
 
-      // The browser now has the renewed cookie.
-      // Retry this original request only once. 
-      return api.request(originalRequest);
+      // Retry the original request with the fresh token.
+      originalRequest.headers.set("Authorization", `Bearer ${newAccessToken}`);
+
+      return api(originalRequest);
     } catch (refreshError) {
-      onUnauthorized?.();
+      // The session can no longer be restored.
+      clearAuthCookies();
+      sessionExpiredHandler?.();
+
       return Promise.reject(refreshError);
     }
   },
 );
-
-
-
-export {setUnauthorizedHandler,api}
