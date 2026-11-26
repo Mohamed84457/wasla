@@ -6,7 +6,7 @@ import {
   getRefreshToken,
   saveAccessToken,
   saveRefreshToken,
-} from "./authcookies";
+} from "./cookies/authcookies";
 // types & interfaces
 import { RefreshResponse } from "../types/auth";
 
@@ -37,8 +37,6 @@ const refreshClient = axios.create({
 type RetryConfig = InternalAxiosRequestConfig & {
   _retry?: boolean;
 };
-
-
 
 // Avoid multiple simultaneous refresh requests.
 let refreshPromise: Promise<string> | null = null;
@@ -86,12 +84,15 @@ async function requestNewAccessToken(): Promise<string> {
 
   // The example backend expects the refresh token in the body.
   // Change this to match your backend's contract.
-  const { data } = await refreshClient.post<RefreshResponse>("/api/Auth/refresh-token", {
-    refreshToken,
-  });
+  const { data } = await refreshClient.post<RefreshResponse>(
+    "/api/Auth/refresh-token",
+    {
+      refreshToken,
+    },
+  );
 
-  if (!data.accessToken) {
-    throw new Error("Refresh response has no access token");
+  if (!data.accessToken || !data.refreshToken) {
+    throw new Error("Refresh response has no tokens");
   }
 
   saveAccessToken(data.accessToken);
@@ -105,11 +106,38 @@ async function requestNewAccessToken(): Promise<string> {
   return data.accessToken;
 }
 
+export async function getValidAccessToken(): Promise<string | undefined> {
+  const currentToken = getAccessToken();
+  if (currentToken) {
+    return currentToken;
+  }
+
+  const refreshToken = getRefreshToken();
+  if (!refreshToken) {
+    return undefined;
+  }
+
+  try {
+    if (!refreshPromise) {
+      refreshPromise = requestNewAccessToken().finally(() => {
+        refreshPromise = null;
+      });
+    }
+
+    return await refreshPromise;
+  } catch {
+    clearAuthCookies();
+    sessionExpiredHandler?.();
+    return undefined;
+  }
+}
+
 // 2. If a request receives 401, try refreshing the access token.
 api.interceptors.response.use(
   (response) => response,
 
-  async (error: AxiosError) => {
+  async (error: any) => {
+    console.log("error", error);
     const originalRequest = error.config as RetryConfig | undefined;
 
     if (

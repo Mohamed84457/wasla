@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-const phoneNumberRegex = /^01[0125][0-9]{8}$/;
+const phoneNumberRegex = /^(?:01[0125][0-9]{8}|\+201[0125][0-9]{8})$/;
+const GooglephoneNumberRegex = /^\+201[0125][0-9]{8}$/;
 const otpRegex = /^\d{6}$/;
 const locationPositionRegex = /^-?\d+(?:\.\d+)?$/;
 const nationalIdRegex = /^[23]\d{13}$/;
@@ -43,9 +44,25 @@ const citezenSchema = z.object({
 
 // provider schema
 const providerSchema = citezenSchema.extend({
-  nationalId: z.string().trim().regex(nationalIdRegex, "invalid national id"),
-  major: z.string(),
-  experianceYear: z.enum(["<1", "1", "2", "3", "4", ">5"]),
+  ConfirmPassword: z.string("ConfirmPassword required"),
+  IdentityNumber: z
+    .string()
+    .trim()
+    .regex(nationalIdRegex, "invalid national id"),
+  serviceCategoryId: z.string(),
+  yearsOfExperience: z.enum([
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+  ]),
 });
 
 // forgot password schema
@@ -60,7 +77,12 @@ const forgotPasswordSchema = z.object({
 // reset password schema
 const resetPasswordSchema = z
   .object({
-    password: z.string().regex(passwordRegex, "invalid password"),
+    password: z
+      .string()
+      .regex(
+        passwordRegex,
+        "password must contain at least 8 characters and one number,special character,uppercase,lowercase",
+      ),
     confirmPassword: z.string().min(1, "Please confirm your password"),
     otp: z.string().trim().regex(otpRegex, "OTP must contain exactly 6 digits"),
   })
@@ -84,10 +106,26 @@ const googleRegisterSchema = z.object({
   idToken: z.string().optional(),
 });
 const googleRegisterStatefulSchema = googleRegisterSchema.extend({
-  phoneNumber: z.string().regex(phoneNumberRegex,"invalid PhoneNumber"),
-  latitude: z.string().regex(locationPositionRegex,"invalid latitude"),
-  longitude: z.string().regex(locationPositionRegex,"invalid longitude"),
+  phoneNumber: z.string().regex(GooglephoneNumberRegex, "invalid PhoneNumber"),
+  latitude: z.string().regex(locationPositionRegex, "invalid latitude"),
+  longitude: z.string().regex(locationPositionRegex, "invalid longitude"),
 });
+
+const changePasswordSchema = z
+  .object({
+    currentPassword: z.string("current password required"),
+    newPassword: z
+      .string()
+      .regex(
+        passwordRegex,
+        "password must contain at least 8 characters and one number,special character,uppercase,lowercase",
+      ),
+    confirmPassword: z.string("confirm password required"),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
 
 // types
 type LoginUserData = z.infer<typeof loginSchema>;
@@ -99,6 +137,7 @@ type EmailVerificationData = z.infer<typeof emailVerificationSchema>;
 type ResendVerificationCodeData = z.infer<typeof resendVerificationCodeSchema>;
 type googleRegisterDate = z.infer<typeof googleRegisterSchema>;
 type googleRegisterStatefulDate = z.infer<typeof googleRegisterStatefulSchema>;
+type changePasswordData = z.infer<typeof changePasswordSchema>;
 export type {
   RegisterUserData,
   RegisterProviderData,
@@ -108,7 +147,8 @@ export type {
   EmailVerificationData,
   ResendVerificationCodeData,
   googleRegisterDate,
-  googleRegisterStatefulDate
+  googleRegisterStatefulDate,
+  changePasswordData,
 };
 // schema
 export {
@@ -119,5 +159,6 @@ export {
   resetPasswordSchema,
   resendVerificationCodeSchema,
   googleRegisterSchema,
-  googleRegisterStatefulSchema
+  googleRegisterStatefulSchema,
+  changePasswordSchema,
 };

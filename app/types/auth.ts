@@ -1,4 +1,15 @@
-export interface User {
+export type userDataInterface = {
+  id: string;
+  fullName: string;
+  email: string;
+  emailConfirmed: boolean;
+  isActive: boolean;
+  createdAt: string;
+  roles: string[];
+  addressText: string|null;
+  profileImageUrl: string|null;
+};
+export interface authUserData {
   userId: string;
   fullName: string;
   email: string;
@@ -6,9 +17,9 @@ export interface User {
   refreshToken: string;
   accessTokenExpiresAt?: string;
   roles?: string[];
-  avatar?: string | null;
+  profilePicture?: string | null;
 }
-export interface RefreshResponse extends User {}
+export interface RefreshResponse extends authUserData {}
 
 // export interface LoginCredentials {
 //   email: string;
@@ -34,10 +45,10 @@ export interface RefreshResponse extends User {}
 // }
 
 export interface AuthResponse {
-  user: User;
+  user: authUserData;
 }
 
-export type UserResponse = User | { user: User };
+export type UserResponse = authUserData | { user: authUserData };
 
 // google credential response
 export type googleResponseCredential = {

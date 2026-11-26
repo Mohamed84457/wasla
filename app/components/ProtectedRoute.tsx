@@ -38,7 +38,7 @@ export default function ProtectedRoute({
 
     // Authenticated, but does not have the required role.
     if (!hasRoleAccess) {
-      router.replace("/unauthorized");
+      router.replace("/forbidden");
     }
   }, [isInitialized, isInitializing, user, hasRoleAccess, router]);
 

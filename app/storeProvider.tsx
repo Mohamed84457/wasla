@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Provider } from "react-redux";
 
-import { makeStore, type AppStore } from "@/app/lib/store";
+import { makeStore, type AppStore } from "@/app//lib/store";
 
 import { initializeAuth } from "@/app/features/auth/auththunks";
 

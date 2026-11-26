@@ -6,7 +6,7 @@ import {
   hasAuthCookie,
   getRefreshToken,
   saveAuthTokens,
-} from "@/app/lib/authcookies";
+} from "@/app/lib/cookies/authcookies";
 // types & nterfaces
 import type {
   RegisterUserData,
@@ -14,47 +14,46 @@ import type {
   LoginUserData,
   googleRegisterStatefulDate,
 } from "@/app/validation/auth.schema";
-import { User, UserResponse } from "@/app/types/auth";
+import {
+  authUserData,
+  userDataInterface,
+  UserResponse,
+} from "@/app/types/auth";
 // services
 import authService from "@/app/services/auth.service";
+import { getErrorMessage } from "@/app/utils/getErrorMessage";
 
-function getErrorMessage(error: unknown): string {
-  if (axios.isAxiosError<{ message?: string }>(error)) {
-    return (
-      error.response?.data?.message ??
-      error.message ??
-      "An unexpected error occurred"
-    );
-  }
+function extractUser(data: userDataInterface): userDataInterface {
+  const user = ("user" in data ? data.user : data) as unknown as Record<
+    string,
+    unknown
+  >;
 
-  return error instanceof Error
-    ? error.message
-    : "An unexpected error occurred";
-}
-
-function extractUser(data: UserResponse): User {
-  return "user" in data ? data.user : data;
+  return user as unknown as userDataInterface;
 }
 
 // LOGIN
 const loginUser = createAsyncThunk<
-  User,
+  userDataInterface,
   LoginUserData,
   { rejectValue: string }
 >("auth/login", async (credentials, { rejectWithValue }) => {
   try {
     const { data } = await authService.login(credentials);
 
-    if (!data.user.accessToken || !data.user.refreshToken || !data.user) {
+    console.log(data);
+    if (!data.accessToken || !data.refreshToken || !data) {
       throw new Error("Invalid login response from server");
     }
 
     // Tokens go into cookies, NOT Redux.
 
-    saveAuthTokens(data.user.accessToken, data.user.refreshToken);
+    saveAuthTokens(data.accessToken, data.refreshToken);
 
-    // Only the user object becomes the fulfilled payload.
-    return data.user;
+    // 3. Fetch complete user data
+    const user = await authService.getme();
+    console.log("user", user);
+    return user.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error));
   }
@@ -65,20 +64,12 @@ const loginUser = createAsyncThunk<
 // the user and returns tokens. Change it if email verification
 // is required before the user can authenticate.
 const registerUser = createAsyncThunk<
-  User,
+  void,
   RegisterUserData,
   { rejectValue: string }
 >("auth/register-user", async (formData, { rejectWithValue }) => {
   try {
-    const { data } = await authService.registerAsUser(formData);
-
-    if (!data.user.accessToken || !data.user.refreshToken || !data.user) {
-      throw new Error("Invalid registration response from server");
-    }
-
-    saveAuthTokens(data.user.accessToken, data.user.refreshToken);
-
-    return data.user;
+    await authService.registerAsUser(formData);
   } catch (error) {
     return rejectWithValue(getErrorMessage(error));
   }
@@ -86,21 +77,14 @@ const registerUser = createAsyncThunk<
 
 // register as provider
 const registerProvider = createAsyncThunk<
-  User,
+  void,
   RegisterProviderData,
   { rejectValue: string }
 >("auth/register-provider", async (formData, { rejectWithValue }) => {
   try {
-    const { data } = await authService.registerAsProvider(formData);
-
-    if (!data.user.accessToken || !data.user.refreshToken || !data.user) {
-      throw new Error("Invalid registration response from server");
-    }
-
-    saveAuthTokens(data.user.accessToken, data.user.refreshToken);
-
-    return data.user;
+    await authService.registerAsProvider(formData);
   } catch (error) {
+    console.log(error);
     return rejectWithValue(getErrorMessage(error));
   }
 });
@@ -138,7 +122,7 @@ const resendVerificationCode = createAsyncThunk<
 
 // INITIALIZE / RESTORE AUTHENTICATION ON PAGE LOAD
 const initializeAuth = createAsyncThunk<
-  User | null,
+  userDataInterface | null,
   void,
   { rejectValue: string }
 >("auth/initialize", async (_, { rejectWithValue }) => {
@@ -149,7 +133,6 @@ const initializeAuth = createAsyncThunk<
   try {
     // The Axios interceptor handles an expired access token.
     const { data } = await authService.getme();
-
     return extractUser(data);
   } catch (error) {
     const status = axios.isAxiosError(error)
@@ -213,40 +196,71 @@ const forgotPassword = createAsyncThunk<void, string, { rejectValue: string }>(
 // register & login by google
 //  googleRegister
 const googleRegister = createAsyncThunk<
-  User,
+  userDataInterface,
   googleRegisterStatefulDate,
   { rejectValue: string }
 >("auth/google-register", async (googledata, { rejectWithValue }) => {
   try {
     const { data } = await authService.googleRegister(googledata);
-    if (!data.user.accessToken || !data.user.refreshToken || !data.user) {
+    if (!data.accessToken || !data.refreshToken || !data) {
       throw new Error("Invalid google registration response from server");
     }
 
-    saveAuthTokens(data.user.accessToken, data.user.refreshToken);
+    saveAuthTokens(data.accessToken, data.refreshToken);
+    // 3. Fetch complete user data
+    const user = await authService.getme();
 
-    return data.user;
-  } catch (error) {
+    return user.data;
+  } catch (error: any) {
     return rejectWithValue(getErrorMessage(error));
   }
 });
 // google login
 const googleLogin = createAsyncThunk<
-  User,
+  userDataInterface,
   string | undefined,
   { rejectValue: string }
 >("auth/google-login", async (idToken, { rejectWithValue }) => {
   try {
     const { data } = await authService.googleLogin(idToken);
 
-    if (!data.user.accessToken || !data.user.refreshToken || !data.user) {
+    if (!data.accessToken || !data.refreshToken || !data) {
       throw new Error("Invalid google login response from server");
     }
-    return data.user;
+    saveAuthTokens(data.accessToken, data.refreshToken);
+    // 3. Fetch complete user data
+    const user = await authService.getme();
+
+    return user.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error));
   }
 });
+
+// chnage profile image
+const changeProfileImage = createAsyncThunk<
+  userDataInterface,
+  FormData,
+  { rejectValue: string }
+>("auth/image-profile", async (form, { rejectWithValue }) => {
+  try {
+    const { data } = await authService.profileImage(form);
+
+    return data;
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
+  }
+});
+
+// change password
+const changePassword = createAsyncThunk<
+  void,
+  {
+    currentPassword: string;
+    newPassword: string;
+  }
+>("auth/change-password", () => {});
+
 export {
   loginUser,
   registerUser,
@@ -258,4 +272,5 @@ export {
   resendVerificationCode,
   googleRegister,
   googleLogin,
+  changeProfileImage,
 };

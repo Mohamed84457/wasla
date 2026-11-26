@@ -1,6 +1,6 @@
 import { createSlice, isAnyOf } from "@reduxjs/toolkit";
 
-import type { User } from "@/app/types/auth";
+import type { userDataInterface } from "@/app/types/auth";
 
 import {
   initializeAuth,
@@ -12,10 +12,12 @@ import {
   resetPassword,
   resendVerificationCode,
   googleRegister,
+  googleLogin,
+  changeProfileImage,
 } from "./auththunks";
 
 interface AuthState {
-  user: User | null;
+  user: userDataInterface | null;
 
   // Whether initial session restoration has finished.
   isInitialized: boolean;
@@ -41,6 +43,9 @@ interface AuthState {
 
   verificationError: string | null;
   resendConfirmationError: string | null;
+  // change image profile
+  changingImageProfile: boolean;
+  changeImageProfileError: string | null;
 }
 // initial value
 const initialState: AuthState = {
@@ -66,6 +71,9 @@ const initialState: AuthState = {
   isResendingConfirmationEmail: false,
   verificationError: null,
   resendConfirmationError: null,
+  // change image ptofile
+  changingImageProfile: false,
+  changeImageProfileError: null,
 };
 
 const authSlice = createSlice({
@@ -97,6 +105,7 @@ const authSlice = createSlice({
     // INITIALIZE AUTH
     builder
       .addCase(initializeAuth.pending, (state) => {
+        state.isInitialized = false;
         state.isInitializing = true;
         state.initializationError = null;
       })
@@ -104,10 +113,12 @@ const authSlice = createSlice({
         state.isInitializing = false;
         state.isInitialized = true;
         state.user = action.payload;
+        state.initializationError = null;
       })
       .addCase(initializeAuth.rejected, (state, action) => {
         state.isInitializing = false;
         state.isInitialized = true;
+        state.user = null;
 
         state.initializationError =
           action.payload ??
@@ -170,6 +181,24 @@ const authSlice = createSlice({
           "Failed to reset password.";
       });
 
+    // change profile image
+    builder
+      .addCase(changeProfileImage.pending, (state, action) => {
+        state.changingImageProfile = true;
+        state.changeImageProfileError = null;
+      })
+      .addCase(changeProfileImage.fulfilled, (state, action) => {
+        state.changingImageProfile = false;
+        state.changeImageProfileError = null;
+
+        if (state.user) {
+          state.user.profileImageUrl = action.payload.profileImageUrl;
+        }
+      })
+      .addCase(changeProfileImage.rejected, (state, action) => {
+        state.changingImageProfile = false;
+        state.changeImageProfileError = action.payload as string;
+      });
     // Confirm Email
     // builder
     //   .addCase(verifyEmail.pending, (state) => {
@@ -187,6 +216,7 @@ const authSlice = createSlice({
     //     state.verificationError =
     //       action.payload ?? "Email verification failed.";
     //   });
+
     // resend verification code Email
     builder
       .addCase(resendVerificationCode.pending, (state) => {
@@ -205,26 +235,56 @@ const authSlice = createSlice({
           action.payload ?? "  Resend verification code failed.";
       });
 
+    // register as user
+    builder
+      .addCase(registerUser.pending, (state, action) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(registerUser.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isInitialized = true;
+        state.error = null;
+        state.initializationError = null;
+      })
+      .addCase(registerUser.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error =
+          action.payload ?? action.error.message ?? "Authentication failed";
+      });
+    // register as provider
+    builder
+      .addCase(registerProvider.pending, (state, action) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(registerProvider.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isInitialized = true;
+        state.error = null;
+        state.initializationError = null;
+      })
+      .addCase(registerProvider.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error =
+          action.payload ?? action.error.message ?? "Authentication failed";
+      });
+
     // LOGIN + REGISTER
     builder
       .addMatcher(
-        isAnyOf(
-          loginUser.pending,
-          registerUser.pending,
-          registerProvider.pending,
-          googleRegister.pending,
-        ),
+        isAnyOf(loginUser.pending, googleRegister.pending, googleLogin.pending),
         (state) => {
           state.isLoading = true;
           state.error = null;
         },
       )
+
       .addMatcher(
         isAnyOf(
           loginUser.fulfilled,
-          registerUser.fulfilled,
-          registerProvider.fulfilled,
           googleRegister.fulfilled,
+          googleLogin.fulfilled,
         ),
         (state, action) => {
           state.isLoading = false;
@@ -237,9 +297,8 @@ const authSlice = createSlice({
       .addMatcher(
         isAnyOf(
           loginUser.rejected,
-          registerUser.rejected,
-          registerProvider.rejected,
           googleRegister.rejected,
+          googleLogin.rejected,
         ),
         (state, action) => {
           state.isLoading = false;

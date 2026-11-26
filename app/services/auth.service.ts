@@ -1,7 +1,7 @@
 // make service in it like
 
 // types & interfaces
-import { AuthResponse, UserResponse } from "../types/auth";
+import { authUserData, userDataInterface, UserResponse } from "../types/auth";
 
 import {
   LoginUserData,
@@ -16,23 +16,23 @@ import { api } from "@/app/lib/axios";
 
 const authService = {
   login: (data: LoginUserData) =>
-    api.post<AuthResponse>("/api/Auth/login", data),
+    api.post<authUserData>("/api/Auth/login", data),
 
   forgotPassword: (email: string) =>
     api.post("/api/Auth/forgot-password", { email }),
 
   resetPassword: (data: { newPassword: string; code: string; email: string }) =>
     api.post("/api/Auth/reset-password", {
-      password: data.newPassword,
+      newPassword: data.newPassword,
       code: data.code,
       email: data.email,
     }),
 
   registerAsUser: (data: RegisterUserData) =>
-    api.post<AuthResponse>("/api/Auth/register/citizen", data),
+    api.post("/api/Auth/register/citizen", data),
 
   registerAsProvider: (data: RegisterProviderData) =>
-    api.post<AuthResponse>("/api/Auth/register/provider", data),
+    api.post("/api/Auth/register/provider", data),
 
   emailVerify: (data: EmailVerificationData) =>
     api.get(
@@ -42,7 +42,7 @@ const authService = {
   resendVerificationCode: (data: ResendVerificationCodeData) =>
     api.post("/api/Auth/resend-email-confirmation", data),
 
-  getme: () => api.post<UserResponse>("api/Auth/me"),
+  getme: () => api.get<userDataInterface>("api/Auth/me"),
 
   logout: (refreshToken: string | undefined) => api.post("/api/Auth/logout"),
 
@@ -50,10 +50,17 @@ const authService = {
     api.post("/api/Auth/refresh", refreshToken),
 
   googleRegister: (data: googleRegisterStatefulDate) =>
-    api.post("/api/Auth/google/register", data),
+    api.post<authUserData>("/api/Auth/google/register", data),
 
   googleLogin: (data: string | undefined) =>
-    api.post("/api/Auth/google/login", data),
+    api.post<authUserData>("/api/Auth/google/login", { idToken: data }),
+
+  profileImage: (form: FormData) =>
+    api.put<userDataInterface>("/api/Auth/me/profile-image", form, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }),
 };
 
 export default authService;

@@ -1,0 +1,18 @@
+export const breadcrumbLabels: Record<string, string> = {
+  account: "My Account",
+  profile: "Personal Information",
+  security: "Security",
+  notifications: "Notifications",
+  preferences: "Preferences",
+  professional: "My Provider Profile",
+  services: "Services",
+  providers: "Providers",
+  requests: "Requests",
+  earnings: "Earnings",
+  payments: "Payments",
+  settings: "Settings",
+  posts: "Posts",
+  disputes: "Disputes",
+  publicReports: "Public Reports",
+  users: "Users",
+};
