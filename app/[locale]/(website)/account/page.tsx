@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo } from "react";
@@ -21,13 +20,13 @@ const AccountPage = () => {
   const locale = useLocale();
 
   const { user, isInitialized, isInitializing } = useAppSelector(
-    (state) => state.auth
+    (state) => state.auth,
   );
 
   const isRTL = locale === "ar";
 
   const isProfessional = user?.roles?.includes("Provider") ?? false;
-console.log("is provider",isProfessional)
+  console.log("is provider", isProfessional);
   const accountSections = useMemo(
     () => [
       {
@@ -48,24 +47,25 @@ console.log("is provider",isProfessional)
         href: "/account/notifications",
         icon: Bell,
       },
-      {
-        title: t("preferencesTitle"),
-        description: t("preferencesDesc"),
-        href: "/account/preferences",
-        icon: SlidersHorizontal,
-      },
+      
       ...(isProfessional
         ? [
             {
-              title: t("providerProfileTitle"),
-              description: t("providerProfileDesc"),
-              href: "/account/provider",
+              title: "provider configration",
+              description: "verified & change avilability",
+              href: "/account/provider/config",
               icon: BriefcaseBusiness,
+            },
+            {
+              title: "provider info",
+              description: "provider profile information",
+              href: "/account/provider",
+              icon: UserRound,
             },
           ]
         : []),
     ],
-    [t, isProfessional]
+    [t, isProfessional],
   );
 
   if (isInitializing || !isInitialized) {

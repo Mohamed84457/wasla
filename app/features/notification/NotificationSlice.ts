@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 import type { notification } from "@/app/types/notification";
 
@@ -56,6 +56,33 @@ const notificationSlice = createSlice({
   initialState,
 
   reducers: {
+    receivedNotification: (
+      state,
+      action: PayloadAction<{
+        notification: notification;
+      }>,
+    ) => {
+      const { notification } = action.payload;
+
+      state.totalCount += 1;
+      state.unreadCount += 1;
+
+      // Only update the items if we are viewing the first page.
+      if (state.page === 1) {
+        state.items.unshift(notification);
+
+        // Keep the page size consistent.
+        if (state.items.length > state.pageSize) {
+          state.items.pop();
+        }
+      }
+
+      // Recalculate pagination.
+      state.totalPages = Math.ceil(state.totalCount / state.pageSize);
+
+      state.hasNextPage = state.page < state.totalPages;
+    },
+
     clearNotifications: (state) => {
       state.items = [];
       state.page = 1;
@@ -156,7 +183,10 @@ const notificationSlice = createSlice({
   },
 });
 
-export const { clearNotifications, clearNotificationError } =
-  notificationSlice.actions;
+export const {
+  clearNotifications,
+  clearNotificationError,
+  receivedNotification,
+} = notificationSlice.actions;
 
 export default notificationSlice.reducer;

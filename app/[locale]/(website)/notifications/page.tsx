@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+// translator
+import { useTranslations } from "next-intl";
 
 import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
 
@@ -18,7 +20,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Inbox,
-  Loader2,
   Sparkles,
 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -26,6 +27,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useRouter } from "@/i18n/navigation";
 import { notification } from "@/app/types/notification";
 export default function NotificationsPage() {
+  // translator
+  const t = useTranslations("NotificationPage");
+  // router
   const router = useRouter();
 
   const dispatch = useAppDispatch();
@@ -76,6 +80,9 @@ export default function NotificationsPage() {
     if (notification.entityType == "Conversation") {
       router.push(`/chat?chatId=${notification.entityId}`);
     }
+    if (notification.entityType == "ProviderProfile") {
+      router.push("/account/provider");
+    }
   };
 
   return (
@@ -86,15 +93,15 @@ export default function NotificationsPage() {
           <div>
             <div className="mb-2 flex items-center gap-2 text-sm font-medium text-primary-color">
               <Sparkles size={16} />
-              Stay updated
+              {t("header")}
             </div>
 
             <h1 className="text-2xl font-bold tracking-tight text-primary-text sm:text-3xl">
-              Notifications
+              {t("title")}
             </h1>
 
             <p className="mt-1 text-sm text-secondary-text">
-              Keep track of your latest updates and activities.
+              {t("description")}
             </p>
           </div>
 
@@ -103,7 +110,7 @@ export default function NotificationsPage() {
               <BellRing size={17} className="text-primary-color" />
 
               <span className="text-sm font-semibold text-accent-foreground">
-                {unreadCount} unread
+                {unreadCount} {t("unread")}
               </span>
             </div>
 
@@ -113,7 +120,7 @@ export default function NotificationsPage() {
               className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-secondary-text shadow-sm transition hover:border-primary-color/40 hover:bg-accent hover:text-primary-color disabled:cursor-not-allowed disabled:opacity-40"
             >
               <CheckCheck size={17} />
-              <span className="hidden sm:inline">Mark all as read</span>
+              <span className="hidden sm:inline">{t("mark-all-read")}</span>
             </button>
           </div>
         </div>
@@ -123,11 +130,13 @@ export default function NotificationsPage() {
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
             <div className="flex items-center gap-2">
               <Bell size={18} className="text-secondary-text" />
-              <h2 className="font-semibold text-primary-text">Recent activity</h2>
+              <h2 className="font-semibold text-primary-text">
+                {t("Recent-activity")}
+              </h2>
             </div>
 
             <span className="text-xs font-medium text-muted-foreground">
-              {items.length} notifications
+              {items.length} {t("notifications")}
             </span>
           </div>
 
@@ -152,12 +161,11 @@ export default function NotificationsPage() {
               </div>
 
               <h3 className="text-lg font-semibold text-primary-text">
-                You're all caught up!
+                {t("EmptyPage.title")}
               </h3>
 
               <p className="mt-2 max-w-sm text-sm text-secondary-text">
-                You don't have any notifications yet. We'll let you know when
-                something important happens.
+                {t("EmptyPage.description")}
               </p>
             </div>
           ) : (
@@ -201,7 +209,7 @@ export default function NotificationsPage() {
 
                       {!notification.isRead && (
                         <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-accent-foreground">
-                          New
+                          {t("New")}
                         </span>
                       )}
                     </div>
@@ -237,8 +245,11 @@ export default function NotificationsPage() {
           {!isLoading && items.length > 0 && (
             <div className="flex flex-col gap-4 border-t border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-secondary-text">
-                Page{" "}
-                <span className="font-semibold text-primary-text">{page}</span> of{" "}
+                {t("page")}
+                <span className="font-semibold text-primary-text">
+                  {page}
+                </span>{" "}
+                {t("of")}
                 <span className="font-semibold text-primary-text">
                   {totalPages}
                 </span>
@@ -251,7 +262,7 @@ export default function NotificationsPage() {
                   className="flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-secondary-text transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronLeft size={16} />
-                  Previous
+                  {t("previous")}
                 </button>
 
                 <button
@@ -259,7 +270,7 @@ export default function NotificationsPage() {
                   onClick={() => handlePageChange(page + 1)}
                   className="flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-secondary-text transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Next
+                  {t("next")}
                   <ChevronRight size={16} />
                 </button>
               </div>
@@ -269,7 +280,7 @@ export default function NotificationsPage() {
 
         {/* Footer */}
         <p className="text-center text-xs text-muted-foreground">
-          You're viewing your latest notifications.
+          {t("footer-description")}
         </p>
       </div>
     </div>

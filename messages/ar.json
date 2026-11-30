@@ -385,6 +385,79 @@
     "navigation": {
       "accountHeader": "الحساب",
       "professionalHeader": "المحترف"
+    },
+    "security": {
+      "title": "الأمان والخصوصية",
+      "description": "احمِ حسابك على وصلة وتحكّم في إعدادات الأمان الخاصة بك.",
+      "tooltip": {
+        "title": "حافظ على أمان حسابك",
+        "description": "استخدم كلمة مرور قوية وفريدة، ولا تشارك بيانات تسجيل الدخول الخاصة بك مع أي شخص."
+      },
+      "form": {
+        "title": "تغيير كلمة المرور",
+        "description": "قم بتحديث كلمة المرور للحفاظ على أمان حسابك.",
+        "CurrentPassword": "كلمة المرور الحالية",
+        "CurrentPasswordPlaceholder": "أدخل كلمة المرور الحالية",
+        "NewPassword": "كلمة المرور الجديدة",
+        "NewPasswordPlaceholder": "أدخل كلمة المرور الجديدة",
+        "ConfirmNewPassword": "تأكيد كلمة المرور الجديدة",
+        "ConfirmNewPasswordPlaceholder": "أعد إدخال كلمة المرور الجديدة",
+        "toast": {
+          "title": "تغيير كلمة المرور",
+          "successDescription": "تم تغيير كلمة المرور بنجاح",
+          "faildDescription": "فشل في تغيير كلمة المرور"
+        }
+      },
+      "protection": {
+        "title": "حماية الحساب",
+        "description": "توصيات للحفاظ على أمان حسابك.",
+        "firstTitle": "استخدم كلمة مرور فريدة",
+        "firstDescription": "تجنب استخدام كلمة المرور نفسها على منصات متعددة.",
+        "secondTitle": "احمِ بيانات تسجيل الدخول",
+        "secondDescription": "لا تشارك كلمة المرور أو رموز التحقق مع أي شخص.",
+        "thirdTitle": "حافظ على أمان بريدك الإلكتروني",
+        "thirdDescription": "تأكد من أن حساب بريدك الإلكتروني المسجل محمي."
+      }
+    },
+    "PersonalProfile": {
+      "title": "الملف الشخصي",
+      "description": "إدارة معلوماتك الشخصية وتفاصيل حسابك.",
+      "toast":{
+        "title":"تحديث صورة الملف الشخصي",
+        "successDescription":"تم تحديث صورة الملف الشخصي بنجاح",
+        "faildDescription":"فشل تحديث صورة الملف الشخصي"
+      },
+      "changeProfileImage": {
+        "changeButton": "تغيير الصورة الشخصية",
+        "addButton": "إضافة صورة شخصية",
+        "Citizen": "مواطن",
+        "Provider": "مقدم خدمة"
+      },
+      "status": {
+        "title": "حالة الحساب",
+        "active": "نشط",
+        "inactive": "غير نشط"
+      },
+      "verified": {
+        "title": "التحقق من البريد الإلكتروني",
+        "verified": "تم التحقق",
+        "notVerified": "لم يتم التحقق"
+      },
+      "personalInformation": {
+        "title": "المعلومات الشخصية",
+        "description": "بياناتك الشخصية الأساسية.",
+        "FullName": "الاسم الكامل",
+        "EmailAddress": "البريد الإلكتروني",
+        "Address": "العنوان",
+        "noAddress": "لم يتم إضافة عنوان",
+        "MemberSince": "تاريخ الانضمام",
+        "AccountInformation": {
+          "title": "معلومات الحساب",
+          "description": "المعلومات المتعلقة بحسابك على وصلة.",
+          "UserID": "معرّف المستخدم",
+          "AccountRoles": "أدوار الحساب"
+        }
+      }
     }
   },
   
@@ -589,5 +662,24 @@
     "passwordResetSuccess": "تمت إعادة تعيين كلمة المرور بنجاح.",
     "newVerificationCodeSent": "تم إرسال رمز تحقق جديد إلى بريدك الإلكتروني.",
     "newConfirmationEmailSent": "تم إرسال بريد تأكيد جديد."
+  },
+  "NotificationPage": {
+    "title": "الإشعارات",
+    "header": "ابقَ على اطلاع",
+    "description": "تابع أحدث التحديثات والأنشطة الخاصة بك.",
+    "mark-all-read": "تحديد الكل كمقروء",
+    "unread": "غير مقروء",
+    "notifications": "الإشعارات",
+    "Recent-activity": "النشاط الأخير",
+    "page": "صفحة",
+    "of": "من",
+    "New": "جديد",
+    "next": "التالي",
+    "previous": "السابق",
+    "footer-description": "أنت تعرض أحدث الإشعارات الخاصة بك.",
+    "EmptyPage": {
+      "title": "لقد انتهيت من كل شيء!",
+      "description": " ليس لديك أي إشعارات بعد. سنخبرك عندما يحدث شيء مهم."
+    }
   }
 }

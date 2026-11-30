@@ -2,12 +2,14 @@ import { combineReducers, configureStore } from "@reduxjs/toolkit";
 
 import authReducer from "@/app/features/auth/authSlice";
 import chatReducer from "@/app/features/chat/chatSlice";
-import notificationReducer from "@/app/features/notification/NotificationSlice"
+import notificationReducer from "@/app/features/notification/NotificationSlice";
+import providerProfileReducer from "@/app/features/prodiverProfile/providerProfileSlice";
 
 const rootReducer = combineReducers({
   auth: authReducer,
   chat: chatReducer,
-  notifications:notificationReducer
+  notifications: notificationReducer,
+  providerProfile: providerProfileReducer,
 });
 
 export const makeStore = () =>

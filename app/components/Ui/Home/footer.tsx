@@ -35,7 +35,7 @@ const Footer = () => {
             <Link href="/" className="flex items-center gap-2">
               <div className="relative">
                 <Image
-                  src="/logo.png"
+                  src="/waslalogo.png"
                   width={40}
                   height={40}
                   alt="wasla"

@@ -6,20 +6,16 @@ import { useAppDispatch, useAppSelector } from "../hooks/redux";
 import {
   startChatConnection,
   stopChatConnection,
-} from "../lib/chatConnection";
+} from "../lib/webSocket/chatConnection";
 
 interface Props {
   children: React.ReactNode;
 }
 
-export default function ChatRealtimeProvider({
-  children
-}: Props) {
+export default function ChatRealtimeProvider({ children }: Props) {
   const dispatch = useAppDispatch();
 
-  const { user, isInitialized } = useAppSelector(
-    (state) => state.auth
-  );
+  const { user, isInitialized } = useAppSelector((state) => state.auth);
 
   const isAuthenticated = Boolean(user);
   const userId =

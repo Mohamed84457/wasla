@@ -1,6 +1,6 @@
 import * as signalR from "@microsoft/signalr";
 
-import { AppDispatch } from "./store";
+import { AppDispatch } from "../store";
 
 import {
   messageReceived,
@@ -11,18 +11,18 @@ import {
   conversationClosed,
   userTyping,
   userStoppedTyping,
-} from "../features/chat/chatSlice";
+} from "../../features/chat/chatSlice";
 
-import { ChatMessage, SendMessagePayload } from "../types/chat";
-import { getValidAccessToken } from "./axios";
-import chatService from "../services/chat.service";
-import showToast from "../utils/showToast";
+import { ChatMessage, SendMessagePayload } from "../../types/chat";
+import { getValidAccessToken } from "../axios";
+import chatService from "../../services/chat.service";
+import showToast from "../../utils/showToast";
+import { playNotificationSound } from "@/app/utils/playNotification";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "https://wasla-net.runasp.net";
 const HUB_PATH = process.env.NEXT_PUBLIC_CHAT_HUB_URL ?? "/hubs/chats";
 const HUB_URL = `${BASE_URL.replace(/\/+$/, "")}/${HUB_PATH.replace(/^\/+/, "")}`;
-
 let connection: signalR.HubConnection | null = null;
 let startingPromise: Promise<void> | null = null;
 let stoppingPromise: Promise<void> | null = null;
@@ -67,7 +67,7 @@ const createConnection = (dispatch: AppDispatch) => {
   // 1. ReceiveMessage (server -> client on conversation group)
   connection.on("ReceiveMessage", (message: ChatMessage) => {
     console.log("Message received:", message);
-    
+    playNotificationSound("message");
     dispatch(
       messageReceived({
         message,
@@ -77,13 +77,13 @@ const createConnection = (dispatch: AppDispatch) => {
 
   // 2. UserOnlineStatus (server -> client peer status)
   connection.on("UserOnlineStatus", (userId: string, isOnline: boolean) => {
-    console.log("user=> ",userId,"=>status",isOnline)
+    console.log("user=> ", userId, "=>status", isOnline);
     dispatch(userOnlineStatusChanged({ userId, isOnline }));
   });
 
   // 3. UserTyping (server -> client typing indicators)
   connection.on("UserTyping", (conversationId: string, userId: string) => {
-    console.log("user=>",userId,"typing in=>",conversationId)
+    console.log("user=>", userId, "typing in=>", conversationId);
     dispatch(userTyping({ conversationId, userId }));
 
     // Reset typing status after 3 seconds of inactivity
@@ -102,7 +102,14 @@ const createConnection = (dispatch: AppDispatch) => {
   connection.on(
     "MessagesRead",
     (conversationId: string, readerUserId: string, readAt: string) => {
-      console.log("user=>",readerUserId,"read message in chat =>",conversationId," ,at=>",readAt)
+      console.log(
+        "user=>",
+        readerUserId,
+        "read message in chat =>",
+        conversationId,
+        " ,at=>",
+        readAt,
+      );
       dispatch(messagesRead({ conversationId, readerUserId, readAt }));
     },
   );
@@ -116,7 +123,16 @@ const createConnection = (dispatch: AppDispatch) => {
       lastMessageAt: string,
       count: number,
     ) => {
-      console.log("chat=>",conversationId,"last message=>",lastMessage,"at=>",lastMessageAt," ,count=>",count)
+      console.log(
+        "chat=>",
+        conversationId,
+        "last message=>",
+        lastMessage,
+        "at=>",
+        lastMessageAt,
+        " ,count=>",
+        count,
+      );
       dispatch(
         conversationUpdated({
           conversationId,
@@ -130,7 +146,7 @@ const createConnection = (dispatch: AppDispatch) => {
 
   // 6. ConversationClosed (server -> client when conversation closes)
   connection.on("ConversationClosed", (conversationId: string) => {
-    console.log("chat closed=>",conversationId)
+    console.log("chat closed=>", conversationId);
     dispatch(conversationClosed({ conversationId }));
   });
 

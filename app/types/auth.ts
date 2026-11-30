@@ -6,8 +6,8 @@ export type userDataInterface = {
   isActive: boolean;
   createdAt: string;
   roles: string[];
-  addressText: string|null;
-  profileImageUrl: string|null;
+  addressText: string | null;
+  profileImageUrl: string | null;
 };
 export interface authUserData {
   userId: string;
@@ -64,4 +64,9 @@ export type googleResponseCredential = {
     | "btn_confirm_add_session"
     | undefined;
   clientId?: string | undefined;
+};
+
+export type changePasswordRequest = {
+  currentPassword: string;
+  newPassword: string;
 };

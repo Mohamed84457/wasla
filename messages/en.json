@@ -385,6 +385,80 @@
     "navigation": {
       "accountHeader": "Account",
       "professionalHeader": "Professional"
+    },
+    "security": {
+      "title": "Security & Privacy",
+      "description": "Protect your Wasla account and manage your security settings.",
+      "tooltip": {
+        "title": "Keep your account secure",
+        "description": "Use a strong, unique password and never share your login credentials with anyone."
+      },
+      "form": {
+        "title": "Change Password",
+        "description": "Update your password to keep your account safe",
+        "CurrentPassword": "Current Password",
+        "CurrentPasswordPlaceholder": "Enter your current password",
+        "NewPassword": "New Password",
+        "NewPasswordPlaceholder": "Enter your new password",
+        "ConfirmNewPassword": "Confirm New Password",
+        "ConfirmNewPasswordPlaceholder": "Confirm your new password",
+        "UpdatePasswordButton": "Update Password",
+        "PasswordsMatch": "Passwords match",
+        "PasswordsNotMatch": "Passwords do not match",
+        "toast": {
+          "title": "change password",
+          "successDescription": "change password success",
+          "faildDescription": "faild to change password "
+        }
+      },
+      "protection": {
+        "title": "Account Protection",
+        "description": "Security recommendations for your account.",
+        "firstTitle": "Use a unique password",
+        "firstDescription": "Avoid using the same password across multiple platforms.",
+        "secondTitle": "Protect your credentials",
+        "secondDescription": "Never share your password or verification codes.",
+        "thirdTitle": "Keep your email secure",
+        "thirdDescription": "Make sure your registered email account is protected."
+      }
+    },
+    "PersonalProfile": {
+      "title": "Personal Profile",
+      "description": "Manage your personal information and account details.",
+      "toast": {
+        "title": "Update Profile Image",
+        "successDescription": "updated image profile success",
+        "faildDescription": "Failed to update profile image"
+      },
+      "changeProfileImage": {
+        "changeButton": "Change Profile Image",
+        "addButton": "Add Profile Image"
+      },
+      "status": {
+        "title": "Account Status",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "verified": {
+        "title": "Email Verification",
+        "verified": "Verified",
+        "notVerified": "Not Verified"
+      },
+      "personalInformation": {
+        "title": "Personal Information",
+        "description": " Your basic personal details.",
+        "FullName": "Full Name",
+        "EmailAddress": "Email Address",
+        "Address": "Address",
+        "noAddress": "No address provided",
+        "MemberSince": "Member Since",
+        "AccountInformation": {
+          "title": "Account Information",
+          "description": "Information related to your Wasla account.",
+          "UserID": "User ID",
+          "AccountRoles": "Account Roles"
+        }
+      }
     }
   },
   
@@ -608,5 +682,29 @@
     "passwordResetSuccess": "Your password has been reset successfully.",
     "newVerificationCodeSent": "A new verification code has been sent to your email.",
     "newConfirmationEmailSent": "A new confirmation email has been sent."
+  },
+  "NotificationPage": {
+    "title": "Notifications",
+    "header": "Stay updated",
+    "description": "Keep track of your latest updates and activities.",
+    "mark-all-read": "mark all as read",
+    "unread": "unread",
+    "notifications": "notifications",
+    "Recent-activity": "Recent activity",
+    "page": "page",
+    "of": "of",
+    "New": "New",
+    "next": "next",
+    "previous": "previous",
+    "footer-description": "You're viewing your latest notifications.",
+    "EmptyPage": {
+      "title": "You're all caught up!",
+      "description": " You don't have any notifications yet. We'll let you know something important happens."
+    }
+  },
+  "ChatPage":{
+    "title": "Chats",
+    "header": "Stay updated",
+    "description": "Keep track of your latest updates and activities."
   }
 }

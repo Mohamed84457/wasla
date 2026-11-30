@@ -14,6 +14,7 @@ import {
   googleRegister,
   googleLogin,
   changeProfileImage,
+  changePassword,
 } from "./auththunks";
 
 interface AuthState {
@@ -46,6 +47,9 @@ interface AuthState {
   // change image profile
   changingImageProfile: boolean;
   changeImageProfileError: string | null;
+  // change password
+  changingPassword: boolean;
+  changePasswordError: string | null;
 }
 // initial value
 const initialState: AuthState = {
@@ -74,6 +78,9 @@ const initialState: AuthState = {
   // change image ptofile
   changingImageProfile: false,
   changeImageProfileError: null,
+  // change password
+  changingPassword: false,
+  changePasswordError: null,
 };
 
 const authSlice = createSlice({
@@ -198,6 +205,20 @@ const authSlice = createSlice({
       .addCase(changeProfileImage.rejected, (state, action) => {
         state.changingImageProfile = false;
         state.changeImageProfileError = action.payload as string;
+      });
+
+    builder
+      .addCase(changePassword.pending, (state, action) => {
+        state.changingPassword = true;
+        state.changePasswordError = null;
+      })
+      .addCase(changePassword.fulfilled, (state, action) => {
+        state.changingPassword = false;
+        state.changePasswordError = null;
+      })
+      .addCase(changePassword.rejected, (state, action) => {
+        state.changingPassword = false;
+        state.changePasswordError = action.payload as string;
       });
     // Confirm Email
     // builder

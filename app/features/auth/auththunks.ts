@@ -16,6 +16,7 @@ import type {
 } from "@/app/validation/auth.schema";
 import {
   authUserData,
+  changePasswordRequest,
   userDataInterface,
   UserResponse,
 } from "@/app/types/auth";
@@ -255,11 +256,17 @@ const changeProfileImage = createAsyncThunk<
 // change password
 const changePassword = createAsyncThunk<
   void,
-  {
-    currentPassword: string;
-    newPassword: string;
+  changePasswordRequest,
+  { rejectValue: string }
+>("auth/change-password", async (data, { rejectWithValue }) => {
+  try {
+    await authService.changePassword(data);
+  } catch (error) {
+    
+    console.log("error",rejectWithValue(getErrorMessage(error)));
+    return rejectWithValue(getErrorMessage(error));
   }
->("auth/change-password", () => {});
+});
 
 export {
   loginUser,
@@ -273,4 +280,5 @@ export {
   googleRegister,
   googleLogin,
   changeProfileImage,
+  changePassword,
 };

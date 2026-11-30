@@ -21,7 +21,7 @@ const NotificationBell = ({
       className="relative flex items-center justify-center
         rounded-full p-2 hover:bg-muted transition-colors"
     >
-      <Bell size={25} strokeWidth={1.8} />
+      <Bell  className="text-primary-color" size={25} strokeWidth={1.8} />
 
       {unReadCount > 0 && (
         <span className="absolute -top-0.5 -right-0.5

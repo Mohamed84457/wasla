@@ -13,7 +13,7 @@ import {
   joinConversationHub,
   leaveConversationHub,
   sendTypingHub,
-} from "@/app/lib/chatConnection";
+} from "@/app/lib/webSocket/chatConnection";
 import chatService from "@/app/services/chat.service";
 
 import ChatWorkspace from "./components/ChatWorkspace";
@@ -29,9 +29,7 @@ export default function ChatPageClient({ chatId: propChatId }: Props) {
   const chatState = useAppSelector((state) => state.chat);
   const authUser = useAppSelector((state) => state.auth.user);
   const currentUserId =
-    authUser?.id ??
-    (authUser as { userId?: string } | null)?.userId ??
-    "";
+    authUser?.id ?? (authUser as { userId?: string } | null)?.userId ?? "";
 
   // Active chat ID is driven by Redux state, initialized by prop if provided
   const activeChatId = chatState.activeChatId;

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 import { useAppSelector } from "../hooks/redux";
 import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface ProtectedRouteProps {
   children: ReactNode;
@@ -45,9 +46,8 @@ export default function ProtectedRoute({
   // Wait for authentication initialization.
   if (!isInitialized || isInitializing || isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center gap-3">
-        <Spinner />
-        <span>Checking your session...</span>
+      <div className="flex h-screen items-center justify-center gap-3">
+        <Skeleton className="h-[85%] w-full p-6 "/>
       </div>
     );
   }

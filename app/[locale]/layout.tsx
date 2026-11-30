@@ -8,8 +8,10 @@ import { notFound } from "next/navigation";
 
 import { routing } from "@/i18n/routing";
 // Restore the session when the browser refreshes
-// toast
+// toasts
 import { Toaster } from "@/components/ui/toast";
+import { Toaster as ToastSonner } from "@/components/ui/sonner";
+
 // providers
 import GoogleProviders from "../GoogleProviders";
 import StoreProvider from "../storeProvider";
@@ -17,6 +19,7 @@ import ChatRealtimeProvider from "../providers/ChatRealtimeProvider";
 import ChatNavigator from "../components/Ui/Home/chatNavigator";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "../providers/themeProvider";
+import NotificationRealtimeProvider from "../providers/NotificationRealtimeProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -73,11 +76,14 @@ export default async function RootLayout({ children, params }: Props) {
             <ThemeProvider>
               <TooltipProvider>
                 <ChatRealtimeProvider>
-                  <GoogleProviders>
-                    <ChatNavigator />
-                    {children}
-                  </GoogleProviders>
-                  <Toaster />
+                  <NotificationRealtimeProvider>
+                    <GoogleProviders>
+                      <ChatNavigator />
+                      {children}
+                    </GoogleProviders>
+                    <Toaster />
+                    <ToastSonner />
+                  </NotificationRealtimeProvider>
                 </ChatRealtimeProvider>
               </TooltipProvider>
             </ThemeProvider>

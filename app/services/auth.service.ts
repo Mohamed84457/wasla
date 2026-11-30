@@ -1,7 +1,12 @@
 // make service in it like
 
 // types & interfaces
-import { authUserData, userDataInterface, UserResponse } from "../types/auth";
+import {
+  authUserData,
+  changePasswordRequest,
+  userDataInterface,
+  UserResponse,
+} from "../types/auth";
 
 import {
   LoginUserData,
@@ -61,6 +66,9 @@ const authService = {
         "Content-Type": "multipart/form-data",
       },
     }),
+
+  changePassword: (data: changePasswordRequest) =>
+    api.post<void>("/api/Auth/change-password", data),
 };
 
 export default authService;

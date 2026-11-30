@@ -8,6 +8,7 @@ import type {
   SendMessagePayload,
   ChatMessagesResponse,
 } from "@/app/types/chat";
+import { playNotificationSound } from "@/app/utils/playNotification";
 
 // Get all chats
 export const fetchChats = createAsyncThunk<
@@ -37,7 +38,11 @@ export const fetchChatMessages = createAsyncThunk<
 
   async ({ chatId, page, pageSize }, { rejectWithValue }) => {
     try {
-      const response = await chatService.getChatMessages(chatId, page, pageSize);
+      const response = await chatService.getChatMessages(
+        chatId,
+        page,
+        pageSize,
+      );
 
       return {
         chatId,
@@ -66,6 +71,7 @@ export const sendMessage = createAsyncThunk<
         payload.conversationId,
         payload,
       );
+      playNotificationSound("send-message");
       return response.data;
     } catch {
       return rejectWithValue("Failed to send message");

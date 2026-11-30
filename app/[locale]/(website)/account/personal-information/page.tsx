@@ -21,8 +21,12 @@ import { formateDate } from "@/app/utils/formatDate";
 import { useState } from "react";
 import ImageDialog from "../components/DialogChangeImage";
 import showToast from "@/app/utils/showToast";
+import { useTranslations } from "next-intl";
 
 export default function PersonalInformationPage() {
+  // translator
+  const t = useTranslations("Account.PersonalProfile");
+
   const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
   const dispatch = useAppDispatch();
@@ -40,14 +44,14 @@ export default function PersonalInformationPage() {
     try {
       await dispatch(changeProfileImage(formData));
       showToast({
-        title: "Update Profile Image",
-        description: "updated iamge profile success ",
+        title: t("toast.title"),
+        description: t("toast.successDescription"),
         type: "success",
       });
     } catch (error) {
       showToast({
-        title: "Update Profile Image",
-        description: changeImageProfileError,
+        title: t("toast.title"),
+        description: changeImageProfileError ?? t("toast.faildDescription"),
         type: "error",
       });
     }
@@ -58,11 +62,9 @@ export default function PersonalInformationPage() {
         {/* Page Header */}
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-            Personal Profile
+            {t("title")}
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Manage your personal information and account details.
-          </p>
+          <p className="text-sm text-gray-500 mt-1">{t("description")}</p>
         </div>
 
         {/* Profile Header */}
@@ -103,13 +105,13 @@ export default function PersonalInformationPage() {
 
             <button
               disabled={changingImageProfile}
-              className={` ${changingImageProfile ? " cursor-not-allowed bg-muted-foreground":""} flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0784cc] text-white text-sm hover:bg-blue-700 transition `}
+              className={` ${changingImageProfile ? " cursor-not-allowed bg-muted-foreground" : ""} flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0784cc] text-white text-sm hover:bg-blue-700 transition `}
               onClick={() => setOpen(true)}
             >
               <Pencil size={16} />
               {user.profileImageUrl
-                ? "Change Profile Image "
-                : "Add Profile Image"}
+                ? t("changeProfileImage.changeButton")
+                : t("changeProfileImage.addButton")}
             </button>
           </div>
         </section>
@@ -122,11 +124,11 @@ export default function PersonalInformationPage() {
                 <ShieldCheck className="text-green-600" size={22} />
               </div>
               <div>
-                <p className="text-sm text-gray-500">Account Status</p>
+                <p className="text-sm text-gray-500">{t("status.title")}</p>
                 <p
                   className={`font-semibold text-sm mt-1 ${user.isActive ? "text-green-600" : "text-red-500"}`}
                 >
-                  {user.isActive ? "Active" : "Inactive"}
+                  {user.isActive ? t("status.active") : t("status.inactive")}
                 </p>
               </div>
             </div>
@@ -142,11 +144,13 @@ export default function PersonalInformationPage() {
                 )}
               </div>
               <div>
-                <p className="text-sm text-gray-500">Email Verification</p>
+                <p className="text-sm text-gray-500">{t("verified.title")}</p>
                 <p
                   className={`font-semibold text-sm mt-1 ${user.emailConfirmed ? "text-green-600" : "text-amber-500"}`}
                 >
-                  {user.emailConfirmed ? "Verified" : "Not Verified"}
+                  {user.emailConfirmed
+                    ? t("verified.verified")
+                    : t("verified.notVerified")}
                 </p>
               </div>
             </div>
@@ -158,10 +162,10 @@ export default function PersonalInformationPage() {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="font-bold text-gray-900 dark:text-white">
-                Personal Information
+                {t("personalInformation.title")}
               </h3>
               <p className="text-sm text-gray-500 mt-1">
-                Your basic personal details.
+                {t("personalInformation.description")}
               </p>
             </div>
             <UserRound className="text-[#0784cc]" size={22} />
@@ -170,25 +174,25 @@ export default function PersonalInformationPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <InfoItem
               icon={<UserRound size={18} />}
-              label="Full Name"
+              label={t("personalInformation.FullName")}
               value={user.fullName}
             />
 
             <InfoItem
               icon={<Mail size={18} />}
-              label="Email Address"
+              label={t("personalInformation.EmailAddress")}
               value={user.email}
             />
 
             <InfoItem
               icon={<MapPin size={18} />}
-              label="Address"
-              value={user.addressText || "No address provided"}
+              label={t("personalInformation.Address")}
+              value={user.addressText || t("personalInformation.noAddress")}
             />
 
             <InfoItem
               icon={<CalendarDays size={18} />}
-              label="Member Since"
+              label={t("personalInformation.MemberSince")}
               value={formattedDate}
             />
           </div>
@@ -200,17 +204,17 @@ export default function PersonalInformationPage() {
             <BriefcaseBusiness className="text-[#0784cc]" size={22} />
             <div>
               <h3 className="font-bold text-gray-900 dark:text-white">
-                Account Information
+                {t("personalInformation.AccountInformation.title")}
               </h3>
               <p className="text-sm text-gray-500">
-                Information related to your Wasla account.
-              </p>
+               {t("personalInformation.AccountInformation.description")}
+               </p>
             </div>
           </div>
 
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="text-sm text-gray-500">User ID</span>
+              <span className="text-sm text-gray-500">{t("personalInformation.AccountInformation.UserID")}</span>
               <span className="text-sm text-gray-800 dark:text-gray-200 break-all">
                 {user.id}
               </span>
@@ -219,7 +223,7 @@ export default function PersonalInformationPage() {
             <div className="h-px bg-gray-100 dark:bg-gray-800" />
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="text-sm text-gray-500">Account Roles</span>
+              <span className="text-sm text-gray-500">{t("personalInformation.AccountInformation.AccountRoles")}</span>
               <span className="text-sm text-gray-800 dark:text-gray-200">
                 {user.roles.join(", ")}
               </span>
