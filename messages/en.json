@@ -387,39 +387,145 @@
       "professionalHeader": "Professional"
     }
   },
-  "Settings": {
-    "title": "Settings",
-    "subtitle": "Customize your Wasla experience.",
-    "menuHeader": "Settings Menu",
-    "generalTitle": "General",
-    "generalDesc": "Language, appearance and regional settings",
-    "privacyTitle": "Privacy",
-    "privacyDesc": "Profile visibility and privacy preferences",
-    "notificationsTitle": "Notifications",
-    "notificationsDesc": "Manage your notification preferences",
-    "professionalSettingsTitle": "Professional Settings",
-    "professionalSettingsDesc": "Availability and working preferences",
-    "generalPage": {
-      "title": "General Settings",
-      "description": "Manage your language, appearance and regional preferences.",
-      "languageTitle": "Language",
-      "languageDesc": "Choose your preferred application language.",
-      "english": "English",
-      "arabic": "Arabic",
-      "appearanceTitle": "Appearance",
-      "appearanceDesc": "Customize your application theme.",
-      "light": "Light",
-      "dark": "Dark",
-      "system": "System",
-      "currencyTitle": "Currency",
-      "currencyDesc": "Choose your preferred currency display.",
-      "egp": "EGP - Egyptian Pound",
-      "usd": "USD - US Dollar",
-      "locationTitle": "Location Preferences",
-      "locationDesc": "Manage your default service search location.",
-      "manageLocation": "Manage Location"
-    }
+  
+"Settings": {
+  "title": "Settings",
+  "subtitle": "Customize your Wasla experience.",
+  "menuHeader": "Settings Menu",
+
+  "generalTitle": "General",
+  "generalDesc": "Language, appearance and regional settings",
+
+  "privacyTitle": "Privacy",
+  "privacyDesc": "Profile visibility and privacy preferences",
+
+  "notificationsTitle": "Notifications",
+  "notificationsDesc": "Manage your notification preferences",
+
+  "professionalSettingsTitle": "Professional Settings",
+  "professionalSettingsDesc": "Availability and working preferences",
+
+  "generalPage": {
+    "title": "General Settings",
+    "description": "Manage your language, appearance and regional preferences.",
+
+    "languageTitle": "Language",
+    "languageDesc": "Choose your preferred application language.",
+    "english": "English",
+    "arabic": "Arabic",
+
+    "appearanceTitle": "Appearance",
+    "appearanceDesc": "Customize your application theme.",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+
+    "currencyTitle": "Currency",
+    "currencyDesc": "Choose your preferred currency display.",
+    "egp": "EGP - Egyptian Pound",
+    "usd": "USD - US Dollar",
+
+    "locationTitle": "Location Preferences",
+    "locationDesc": "Manage your default service search location.",
+    "manageLocation": "Manage Location"
   },
+
+  "privacyPage": {
+    "eyebrow": "Privacy Settings",
+    "title": "Privacy & Security",
+    "description": "Manage your personal information and control how others see you.",
+
+    "privacyMatters": "Your Privacy Matters",
+    "privacyMattersDesc": "Manage your data and choose what information others can see.",
+
+    "profilePrivacy": "Profile Privacy",
+    "profilePrivacyDesc": "Control your profile visibility and online status.",
+    "publicProfile": "Public Profile",
+    "publicProfileDesc": "Allow others to view your profile.",
+    "onlineStatus": "Online Status",
+    "onlineStatusDesc": "Allow others to see when you are online.",
+
+    "personalInformation": "Personal Information",
+    "personalInformationDesc": "Control the visibility of your contact information.",
+    "emailVisibility": "Email Visibility",
+    "emailVisibilityDesc": "Allow others to see your email address.",
+    "phoneVisibility": "Phone Number Visibility",
+    "phoneVisibilityDesc": "Allow others to see your phone number.",
+
+    "locationPrivacy": "Location Privacy",
+    "locationPrivacyDesc": "Control how your location is shared.",
+    "locationSharing": "Location Sharing",
+    "locationSharingDesc": "Allow your location to be shared with others.",
+
+    "communicationPrivacy": "Communication Privacy",
+    "communicationPrivacyDesc": "Control how others can communicate with you.",
+    "allowMessages": "Allow Messages",
+    "allowMessagesDesc": "Allow others to send you messages.",
+    "searchVisibility": "Search Visibility",
+    "searchVisibilityDesc": "Allow others to find your profile in search results.",
+
+    "dataAccount": "Data & Account",
+    "dataAccountDesc": "Manage your data and account settings.",
+    "downloadData": "Download Your Data",
+    "downloadDataDesc": "Download a copy of your privacy settings.",
+    "deleteAccount": "Delete Account",
+    "deleteAccountDesc": "Permanently delete your account and data.",
+
+    "deleteConfirmTitle": "Are you sure?",
+    "deleteConfirmDesc": "Your account will not be deleted from this page.",
+    "cancel": "Cancel"
+  },
+
+  "notificationsPage": {
+    "eyebrow": "Preferences",
+    "title": "Notification Settings",
+    "description": "Customize how and when Wasla keeps you informed.",
+
+    "yourPreferences": "Your notification preferences",
+    "activePreferences": "You have {count} active notification preferences.",
+    "enabled": "{count} Enabled",
+
+    "generalNotifications": "General Notifications",
+    "generalNotificationsDesc": "Manage your general Wasla notifications.",
+    "enableNotifications": "Enable notifications",
+    "enableNotificationsDesc": "Receive notifications from Wasla.",
+    "announcements": "Announcements",
+    "announcementsDesc": "Receive important news and platform updates.",
+    "offersPromotions": "Offers and promotions",
+    "offersPromotionsDesc": "Receive special offers and promotional updates.",
+
+    "serviceNotifications": "Service Notifications",
+    "serviceNotificationsDesc": "Stay updated on your service activities.",
+    "newServiceRequests": "New service requests",
+    "newServiceRequestsDesc": "Get notified when a new service request arrives.",
+    "requestStatusUpdates": "Request status updates",
+    "requestStatusUpdatesDesc": "Know when your service request status changes.",
+    "serviceOffers": "Service offers",
+    "serviceOffersDesc": "Get notified about new offers and negotiations.",
+    "reviewsRatings": "Reviews and ratings",
+    "reviewsRatingsDesc": "Receive notifications when someone reviews you.",
+
+    "messagesCommunication": "Messages & Communication",
+    "messagesCommunicationDesc": "Choose how you receive communication updates.",
+    "newMessages": "New messages",
+    "newMessagesDesc": "Get notified when someone sends you a message.",
+    "messageSounds": "Message sounds",
+    "messageSoundsDesc": "Play a sound when receiving new messages.",
+
+    "emailNotifications": "Email Notifications",
+    "emailNotificationsDesc": "Control which updates are sent to your email.",
+    "serviceUpdates": "Service updates",
+    "serviceUpdatesDesc": "Receive service request updates by email.",
+    "messageNotifications": "Message notifications",
+    "messageNotificationsDesc": "Receive email alerts about new messages.",
+    "securityAlerts": "Security alerts",
+    "securityAlertsDesc": "Receive important account security emails.",
+
+    "importantNotifications": "Important notifications",
+    "importantNotificationsDesc": "Critical security alerts and essential account-related notifications may still be sent even if you disable optional notification preferences."
+  }
+},
+
   "Legal": {
     "backToWasla": "Back to Wasla",
     "category": "Wasla / Legal",
