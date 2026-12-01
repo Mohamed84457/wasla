@@ -5,7 +5,7 @@ export const routing = defineRouting({
   locales: ["ar", "en"],
 
   // Default language
-  defaultLocale: "en",
+  defaultLocale: "ar",
 
   // URLs will always contain the locale
   localePrefix: "always",
