@@ -69,22 +69,23 @@ const Navbar = () => {
   ];
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur-md">
-      
       <div className="mx-auto flex max-w-8xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <Image
-            src="/waslalogo.png"
-            alt="Application Logo"
-            width={45}
-            height={45}
-            className="h-11 w-11 object-contain"
-          />
+        
+          <Link href="/" className="flex flex-col sm:flex-row items-center gap-2">
+            <Image
+              src="/waslalogo.png"
+              alt="Application Logo"
+              width={45}
+              height={45}
+              className="h-11 w-11 object-contain"
+            />
 
-          <span className="text-2xl font-bold text-primary-color">
-            {t("brand")}
-          </span>
-        </Link>
+            <span className="text-2xl font-bold text-primary-color">
+              {t("brand")}
+            </span>
+          </Link>
+       
 
         {/* Navigation */}
         <nav className="hidden items-center gap-9 md:flex">
