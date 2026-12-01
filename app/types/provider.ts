@@ -25,3 +25,7 @@ export type ProviderType = {
   completedJobsCount: number;
 };
 
+export type applicationType = {
+  status: ProviderVerifiedStatus;
+  reviewedAt: string | null;
+};

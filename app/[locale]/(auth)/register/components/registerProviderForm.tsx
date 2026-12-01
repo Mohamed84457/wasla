@@ -264,7 +264,7 @@ const RegisterProviderForm = () => {
         type: "info",
       });
       router.push(
-        `/verified-email?email=${encodeURIComponent(providerRegisterForm.email)}`,
+        `/verify-email?email=${encodeURIComponent(providerRegisterForm.email)}`,
       );
     } catch (err) {
       const message =

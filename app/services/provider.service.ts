@@ -1,9 +1,10 @@
 import { api } from "../lib/axios";
 
 // types
-import type { ProviderType } from "@/app/types/provider";
+import type { applicationType, ProviderType } from "@/app/types/provider";
 
 const providerService = {
+  getApplication: () => api.get<applicationType>("/api/Providers/application"),
   getProfile: () => api.get<ProviderType>("/api/Providers/me"),
   submitVerifiedProvider: (data: FormData) =>
     api.post("/api/Providers/verification-documents", data, {
