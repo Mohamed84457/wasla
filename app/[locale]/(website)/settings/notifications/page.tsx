@@ -153,9 +153,9 @@ export default function NotificationsSettingsPage() {
   ] as const;
 
   return (
-    <div className="w-full rounded-2xl border border-border bg-card p-6 md:p-10">
+    <div className="w-full space-y-6">
       {/* Page Header */}
-      <div className="mb-6">
+      <div>
         <div className="mb-2 flex items-center gap-2 text-sm font-medium text-primary-color">
           <Bell size={17} />
           <span>{t("eyebrow")}</span>
