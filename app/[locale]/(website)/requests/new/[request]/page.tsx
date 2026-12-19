@@ -951,3 +951,8 @@
 //     </div>
 //   );
 // }
+
+
+export default function NewRequestPage() {
+  return <div>new Request</div>;
+}
