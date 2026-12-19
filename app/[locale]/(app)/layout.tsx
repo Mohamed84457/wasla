@@ -1,7 +1,7 @@
 import Footer from "@/app/components/Ui/Home/footer";
 import Navbar from "@/app/components/Ui/Home/navBar";
 import Sidebar from "@/app/components/Ui/Home/sideBar";
-import React from "react";
+import React, { Suspense } from "react";
 // types
 import { Isidebar } from "../../types/sideBar";
 import { getTranslations } from "next-intl/server";
@@ -36,8 +36,16 @@ export default async function HomeLayout({
   ];
   return (
     <main className="min-h-screen bg-surface">
-      <Navbar />
-      <Sidebar homePath="/" navigation={navigations} />
+      <Suspense
+        fallback={
+          <header className="sticky top-0 z-50 h-[69px] border-b border-border bg-surface/95" />
+        }
+      >
+        <Navbar />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Sidebar homePath="/" navigation={navigations} />
+      </Suspense>
       {children}
       <Footer />
     </main>
