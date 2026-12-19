@@ -13,20 +13,20 @@ export default async function ProfessionalDashBoradLayout({
 }) {
   const t = await getTranslations("Navigation");
   const navigations: Isidebar[] = [
-    { label: t("dashboard"), href: "/professional", icon: "LayoutDashboard" },
+    { label: t("dashboard"), href: "/provider", icon: "LayoutDashboard" },
     {
       label: t("services"),
-      href: "/professional/services",
+      href: "/provider/services",
       icon: "BriefcaseBusiness",
     },
     {
       label: t("requests"),
-      href: "/professional/requests",
+      href: "/provider/requests",
       icon: "ClipboardList",
     },
     {
       label: t("earnings"),
-      href: "/professional/earnings",
+      href: "/provider/earnings",
       icon: "Wallet",
     },
     {
@@ -37,7 +37,7 @@ export default async function ProfessionalDashBoradLayout({
   ];
   return (
     <main className="min-h-screen bg-surface">
-      <Sidebar homePath="/professional" navigation={navigations} />
+      <Sidebar homePath="/provider" navigation={navigations} />
       {children}
     </main>
   );

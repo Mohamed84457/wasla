@@ -7,7 +7,12 @@ import {
   ConnectionStatus,
 } from "@/app/types/chat";
 
-import { fetchChatMessages, fetchChats, sendMessage } from "./chatthunks";
+import {
+  fetchChatMessages,
+  fetchChats,
+  sendAttachments,
+  sendMessage,
+} from "./chatthunks";
 
 interface ChatState {
   chats: ChatSummary[];
@@ -48,10 +53,7 @@ const findChatById = (chats: ChatSummary[], chatId: string) => {
   return chats.find((item) => item.id.toLowerCase() === normalized);
 };
 
-const resolveBucketKey = <T>(
-  record: Record<string, T>,
-  chatId: string,
-) => {
+const resolveBucketKey = <T>(record: Record<string, T>, chatId: string) => {
   const normalized = chatId.toLowerCase();
   return (
     Object.keys(record).find((key) => key.toLowerCase() === normalized) ??
@@ -65,8 +67,8 @@ const isSameMessage = (a: ChatMessage, b: ChatMessage): boolean => {
   }
   return Boolean(
     a.clientMessageId &&
-      b.clientMessageId &&
-      a.clientMessageId.toLowerCase() === b.clientMessageId.toLowerCase(),
+    b.clientMessageId &&
+    a.clientMessageId.toLowerCase() === b.clientMessageId.toLowerCase(),
   );
 };
 
@@ -366,6 +368,19 @@ const chatSlice = createSlice({
       .addCase(sendMessage.rejected, (state, action) => {
         state.isSendingMessage = false;
         state.error = action.payload ?? "Failed to send message";
+      });
+    builder
+      .addCase(sendAttachments.pending, (state, action) => {
+        state.isSendingMessage = true;
+        state.error = null;
+      })
+      .addCase(sendAttachments.fulfilled, (state, action) => {
+        state.isSendingMessage = false;
+        state.error = null;
+      })
+      .addCase(sendAttachments.rejected, (state, action) => {
+        state.isLoadingMessages = false;
+        state.error = action.payload ?? "Falid to send attachment";
       });
   },
 });

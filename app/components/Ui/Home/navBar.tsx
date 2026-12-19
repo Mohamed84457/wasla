@@ -81,7 +81,7 @@ const Navbar = () => {
               className="h-11 w-11 object-contain"
             />
 
-            <span className="text-2xl font-bold text-primary-color">
+            <span className="text-2xl font-bold text-primary-color hidden md:block">
               {t("brand")}
             </span>
           </Link>
@@ -115,13 +115,13 @@ const Navbar = () => {
             <>
               <Link
                 href="/login"
-                className="rounded-lg border border-primary-color px-5 py-2.5 font-semibold text-primary-color transition hover:bg-accent"
+                className="rounded-lg border border-primary-color px-5 py-2.5 font-semibold text-primary-color transition hover:bg-accent  text-center"
               >
                 {t("login")}
               </Link>
               <Link
                 href="/register"
-                className="rounded-lg bg-primary-color px-5 py-2.5 font-semibold text-primary-foreground shadow-sm transition hover:bg-primary-hover"
+                className="rounded-lg bg-primary-color px-5 py-2.5 font-semibold text-primary-foreground shadow-sm transition hover:bg-primary-hover text-center"
               >
                 {t("register")}
               </Link>

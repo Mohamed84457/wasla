@@ -1,5 +1,9 @@
-export default function ServicesPage(){
-    return (
-        <div>professional Services Page</div>
-    )
+import ProviderOfferings from "./components/main";
+
+export default function ServicesPage() {
+  return (
+    <div>
+      <ProviderOfferings />
+    </div>
+  );
 }

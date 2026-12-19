@@ -9,6 +9,7 @@ import type {
   ChatMessagesResponse,
 } from "@/app/types/chat";
 import { playNotificationSound } from "@/app/utils/playNotification";
+import { getErrorMessage } from "@/app/utils/getErrorMessage";
 
 // Get all chats
 export const fetchChats = createAsyncThunk<
@@ -78,3 +79,20 @@ export const sendMessage = createAsyncThunk<
     }
   },
 );
+
+// send attachment
+export const sendAttachments = createAsyncThunk<
+  { imageUrl: string; sortOrder: number }[],
+  { activeChatId: string; formData: FormData },
+  { rejectValue: string }
+>("send-attachment", async (dataRequest, { rejectWithValue }) => {
+  try {
+    const { data } = await chatService.uploadChatAttachments(
+      dataRequest.activeChatId,
+      dataRequest.formData,
+    );
+    return data;
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
+  }
+});

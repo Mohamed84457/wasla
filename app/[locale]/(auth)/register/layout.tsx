@@ -36,11 +36,11 @@ export default function RegisterLayout({ children }: { children: ReactNode }) {
         {/* Right section */}
         <div className="col-span-1 p-6  sm:p-10 md:col-span-7">
           {/* fixed button */}
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col  gap-2 ">
             <h1 className="text-sm text-secondary-text ">
               {t("selectAccountType")}
             </h1>
-            <div className="flex gap-2 p-2 bg-gray rounded-xl">
+            <div className="flex gap-2 p-2 bg-gray-100 rounded-xl  ">
               <Link href={"/register"} className={`${tabClass(!isProvider)} `}>
                 <UserRound />
                 {t("customerTab")}

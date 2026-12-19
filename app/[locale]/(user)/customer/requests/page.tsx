@@ -1,3 +1,9 @@
+import RequestsComponents from "./components/main";
+
 export default function RequestsPage() {
-  return <div>requests page</div>;
+  return (
+    <div>
+      <RequestsComponents />
+    </div>
+  );
 }

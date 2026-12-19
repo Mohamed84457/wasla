@@ -15,13 +15,14 @@ export type IconName =
   | "ClipboardList"
   | "Wallet"
   | "UserRound"
-  |"CreditCard"
-  |"Newspaper"
-  |"Gavel"
-  |"BriefcaseBusiness"
-  |"UserRoundCheck"
-  |"UsersRound"
-  ;
+  | "CreditCard"
+  | "Newspaper"
+  | "Gavel"
+  | "BriefcaseBusiness"
+  | "UserRoundCheck"
+  | "UsersRound"
+  | "ChartColumnBig"
+  | "ShieldCheck";
 
 export type Isidebar = {
   label: string;

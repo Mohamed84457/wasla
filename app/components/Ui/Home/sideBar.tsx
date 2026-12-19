@@ -24,6 +24,8 @@ import {
   Newspaper,
   Gavel,
   UserRoundCheck,
+  ChartColumnBig,
+  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 
@@ -69,6 +71,8 @@ const Sidebar = ({
     Newspaper,
     Gavel,
     UserRoundCheck,
+    ChartColumnBig,
+    ShieldCheck
   };
 
   const isActiveRoute = (href: string) =>
@@ -79,7 +83,7 @@ const Sidebar = ({
     <>
       {/* Desktop Sidebar */}
       <aside
-        className={`group fixed ${isArabic?"left-5":"right-5"}  top-1/2 z-30 hidden -translate-y-1/2 lg:block`}
+        className={`group fixed ${isArabic ? "left-5" : "right-5"}  top-1/2 z-30 hidden -translate-y-1/2 lg:block  max-h-4/6  rounded-2xl  overflow-x-auto overscroll-x-contain  border  shadow-xl backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden `}
       >
         <div className="flex w-18 flex-col gap-2 overflow-hidden rounded-2xl border border-sidebar-border bg-sidebar/95 p-2 shadow-xl shadow-primary-color/10 backdrop-blur-md transition-[width] duration-300 ease-in-out group-hover:w-48">
           {/* Navigation Items */}

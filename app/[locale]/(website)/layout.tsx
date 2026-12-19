@@ -17,7 +17,7 @@ export default function HomeLayout({
     { label: "Services", href: "/services", icon: "Wrench" },
     {
       label: "Professionals",
-      href: "/professionals",
+      href: "/providers",
       icon: "UsersRound",
     },
     {
@@ -34,7 +34,7 @@ export default function HomeLayout({
   ];
   return (
     <main className="min-h-screen bg-surface">
-      <ProtectedRoute allowedRoles={["Citizen"]}>
+      <ProtectedRoute allowedRoles={[]}>
         <Navbar />
         {children}
       </ProtectedRoute>

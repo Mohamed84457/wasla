@@ -3,7 +3,7 @@
 import { usePathname, Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
-import { MessagesSquare } from "lucide-react";
+import { Home, MessagesSquare, Sparkles } from "lucide-react";
 
 import { useAppSelector } from "@/app/hooks/redux";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -23,50 +23,107 @@ export default function ChatNavigator() {
     (state) => state.auth,
   );
 
-  // Hide on chat pages
-  if (pathname.startsWith("/chat")) return null;
-
   // Wait for authentication initialization
   if (!isInitialized || isLoading || isInitializing) {
     return (
-      <Skeleton
-        className={`fixed bottom-8 ${
+      <div
+        className={`fixed bottom-25 flex flex-col items-center gap-10  ${
           locale === "ar" ? "right-8" : "left-8"
-        } h-13 w-13 rounded-xl`}
-      />
+        }  rounded-xl`}
+      >
+        <Skeleton className="w-10 h-10 my-1" />
+        <Skeleton className="w-15 h-15 my-1" />
+      </div>
     );
   }
 
   // Only authenticated users can access chat
   if (!user) return null;
 
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Link
-            href="/chat"
-            aria-label="Open chat"
-            title={t("chat")}
-            className={`fixed bottom-25 z-[500] ${
-              locale === "ar" ? "right-10" : "left-10"
-            } group flex h-15 w-15 items-center justify-center
+  const existInchatOrAi =
+    pathname.startsWith("/chat") || pathname.startsWith("/ai-chat");
+  // Hide on chat pages
+
+  if (existInchatOrAi)
+    return (
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Link
+              href="/"
+              aria-label="Home page"
+              title={"Home"}
+              className={`fixed  bottom-25 ${locale == "ar" ? "right-8" : "left-8"} z-[500] group flex h-15 w-15 items-center justify-center
       rounded-xl bg-primary-color text-primary-foreground shadow-lg
       transition-all duration-300
       hover:-translate-y-1 hover:scale-105 hover:bg-primary-hover
-      hover:shadow-xl active:scale-95`}
-          >
-            <MessagesSquare
-              size={26}
-              strokeWidth={2}
-              className="transition-transform duration-300 group-hover:scale-110"
-            />
-          </Link>
-        }
-      />
-      <TooltipContent>
-        <p>{t("chat")}</p>
-      </TooltipContent>
-    </Tooltip>
+      hover:shadow-xl active:scale-95
+       
+      `}
+            >
+              <Home
+                size={26}
+                strokeWidth={2}
+                className="transition-transform duration-300 group-hover:scale-110"
+              />
+            </Link>
+          }
+        />
+        <TooltipContent>
+          <p>Home</p>
+        </TooltipContent>
+      </Tooltip>
+    );
+
+  return (
+    <div
+      className={` fixed bottom-25 z-[500] ${
+        locale === "ar" ? "right-10" : "left-10"
+      } flex flex-col  gap-10 items-center justify-between `}
+    >
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Link
+              href={"/ai-chat"}
+              className="    bg-secondary-color p-2 rounded-xl text-primary-text transform hover:bg-secondary-hover hover:scale-110  transition-all duration-150 cursor-pointer hover:-translate-y-1    hover:shadow-xl active:scale-95 "
+            >
+              <Sparkles size={26} className="text-gray-200" />
+            </Link>
+          }
+        />
+        <TooltipContent>
+          <p>ai assistant</p>
+        </TooltipContent>
+      </Tooltip>
+
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Link
+              href="/chat"
+              aria-label="Open chat"
+              title={t("chat")}
+              className={` group flex h-15 w-15 items-center justify-center
+      rounded-xl bg-primary-color text-primary-foreground shadow-lg
+      transition-all duration-300
+      hover:-translate-y-1 hover:scale-105 hover:bg-primary-hover
+      hover:shadow-xl active:scale-95
+       
+      `}
+            >
+              <MessagesSquare
+                size={26}
+                strokeWidth={2}
+                className="transition-transform duration-300 group-hover:scale-110"
+              />
+            </Link>
+          }
+        />
+        <TooltipContent>
+          <p>{t("chat")}</p>
+        </TooltipContent>
+      </Tooltip>
+    </div>
   );
 }

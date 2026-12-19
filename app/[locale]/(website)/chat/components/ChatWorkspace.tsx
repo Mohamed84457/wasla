@@ -73,7 +73,7 @@ export default function ChatWorkspace({
     handleOpenChatByNotification();
   }, [searchParams]);
   return (
-    <div className="flex h-full min-h-0 overflow-hidden rounded-2xl border border-border bg-card shadow-lg shadow-border/50">
+    <div className="flex h-5/6 min-h-0 overflow-hidden rounded-2xl border border-border bg-card shadow-lg shadow-border/50">
       {/* Conversations sidebar */}
       <aside
         className={`

@@ -13,8 +13,10 @@ export default function ProfessionalLayout({
     <main className="min-h-screen bg-surface">
       <ProtectedRoute allowedRoles={["Provider"]}>
         <Navbar />
-        {children} <Footer />
+        {children} 
+        <Footer />
       </ProtectedRoute>
+     
     </main>
   );
 }

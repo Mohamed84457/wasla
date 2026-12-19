@@ -1,5 +1,7 @@
+import MainUserDashboard from "../components/main";
+
 export default function CustomerPage(){
     return (
-        <div>CustomerPage</div>
+        <div><MainUserDashboard/></div>
     )
 }

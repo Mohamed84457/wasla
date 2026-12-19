@@ -1,5 +1,8 @@
+// components
+import CategoriesAppPage from "./components/categoriesAppPage";
+
 export default function Categories(){
     return (
-        <div>categories page</div>
+        <div><CategoriesAppPage/></div>
     )
 }

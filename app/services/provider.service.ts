@@ -1,7 +1,13 @@
 import { api } from "../lib/axios";
 
 // types
-import type { applicationType, ProviderType } from "@/app/types/provider";
+import type {
+  applicationType,
+  providerInfoType,
+  ProviderType,
+  VistorProviderRequest,
+  VistorProviderResponse,
+} from "@/app/types/provider";
 
 const providerService = {
   getApplication: () => api.get<applicationType>("/api/Providers/application"),
@@ -14,6 +20,13 @@ const providerService = {
     }),
   changeAvilability: (data: boolean) =>
     api.patch("/api/Providers/me/availability", { isAvailable: data }),
+  getProviderInfo: (id: string) =>
+    api.get<providerInfoType>(`/api/Providers/${id}`),
+
+  getAllProviders: (data: VistorProviderRequest) =>
+    api.get<VistorProviderResponse>("/api/Providers", {
+      params: data,
+    }),
 };
 
 export default providerService;

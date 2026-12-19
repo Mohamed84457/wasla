@@ -7,6 +7,7 @@ import {
   fetchChats,
   fetchChatMessages,
   sendMessage,
+  sendAttachments,
 } from "@/app/features/chat/chatthunks";
 import { setActiveChat } from "@/app/features/chat/chatSlice";
 import {
@@ -173,11 +174,10 @@ export default function ChatPageClient({ chatId: propChatId }: Props) {
         const formData = new FormData();
         images.forEach((file) => formData.append("files", file));
         try {
-          const uploadRes = await chatService.uploadChatAttachments(
-            activeChatId,
-            formData,
-          );
-          attachments = uploadRes.data;
+          const uploadRes = await dispatch(
+            sendAttachments({ activeChatId, formData }),
+          ).unwrap();
+          attachments = uploadRes;
           attachsSendSuccess = true;
         } catch (error) {
           console.error("Failed to upload attachments:", error);
@@ -200,7 +200,7 @@ export default function ChatPageClient({ chatId: propChatId }: Props) {
   };
 
   return (
-    <div className="h-dvh w-full overflow-hidden bg-background p-2 pb-24 sm:p-4 sm:pb-24 lg:p-5 lg:pe-24">
+    <div className="h-dvh w-full overflow-hidden bg-background p-2  sm:p-4 sm:pb-24 lg:p-5 lg:pe-24">
       <ChatWorkspace
         chats={chats}
         messages={messages}

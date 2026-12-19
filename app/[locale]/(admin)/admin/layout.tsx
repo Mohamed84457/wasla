@@ -6,6 +6,7 @@ import Sidebar from "@/app/components/Ui/Home/sideBar";
 import React from "react";
 import { AppBreadcrumb } from "@/app/components/Ui/Home/app-breadcrumb";
 import { getTranslations } from "next-intl/server";
+import { ShieldCheck } from "lucide-react";
 
 export default async function AdminDashboardLayout({
   children,
@@ -24,6 +25,16 @@ export default async function AdminDashboardLayout({
       label: t("providers"),
       href: "/admin/providers",
       icon: "UserRoundCheck",
+    },
+    {
+      label: "providers Request",
+      href: "/admin/verification-requests",
+      icon: "ShieldCheck",
+    },
+    {
+      label: t("categories"),
+      href: "/admin/categories",
+      icon: "ChartColumnBig",
     },
     {
       label: t("services"),
@@ -60,7 +71,17 @@ export default async function AdminDashboardLayout({
           </div>
         </header>
         <Sidebar homePath="/admin" navigation={navigations} />
-        <div className="mt-2">{children}</div>
+        <div className="mt-2">
+          <div>
+            <div className="flex items-center gap-2 my-3   ">
+              <ShieldCheck size={36} className="text-blue-500" />
+              <p className="text-secondary-text text-xl tracking-widest  ">
+                Admin Dashboard
+              </p>
+            </div>
+            {children}
+          </div>
+        </div>
       </div>
     </main>
   );

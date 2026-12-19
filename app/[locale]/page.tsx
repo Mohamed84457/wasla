@@ -16,7 +16,7 @@ export default async function Home() {
     { label: t("services"), href: "/services", icon: "Wrench" },
     {
       label: t("professionals"),
-      href: "/professionals",
+      href: "/providers",
       icon: "UsersRound",
     },
     {

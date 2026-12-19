@@ -6,7 +6,6 @@ import {
   UserRound,
   ShieldCheck,
   Bell,
-  SlidersHorizontal,
   BriefcaseBusiness,
   ArrowRight,
 } from "lucide-react";

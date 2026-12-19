@@ -16,14 +16,17 @@ import { Spinner } from "@/components/ui/spinner";
 import { useAppSelector } from "@/app/hooks/redux";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const HeroSection = () => {
   const t = useTranslations("HomePage.hero-section");
   // store
 
-  const { user, isInitializing, isLoading } = useAppSelector(
+  const { user, isInitialized, isInitializing, isLoading } = useAppSelector(
     (state) => state.auth,
   );
+
+  const authPending = !isInitialized || isInitializing || isLoading;
   return (
     <section className="overflow-hidden bg-gradient-to-br from-accent via-surface to-background">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:grid-cols-2 lg:px-8 lg:py-24">
@@ -34,9 +37,9 @@ const HeroSection = () => {
           </span>
 
           <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-primary-text sm:text-5xl lg:text-6xl">
-            {t("titlePart1")}{" "}
-            <span className="block">{t("titlePart2")}</span>
-            {t("titlePart3")} <span className="text-primary-color">{t("titleHighlight")}</span>
+            {t("titlePart1")} <span className="block">{t("titlePart2")}</span>
+            {t("titlePart3")}{" "}
+            <span className="text-primary-color">{t("titleHighlight")}</span>
           </h1>
 
           <p className="mt-6 max-w-lg text-lg leading-8 text-secondary-text">
@@ -45,8 +48,11 @@ const HeroSection = () => {
 
           {/* Buttons */}
           <div className="mt-8 flex flex-wrap gap-4">
-            {isInitializing || isLoading ? (
-              <Spinner />
+            {authPending ? (
+              <div className="flex gap-4">
+                <Skeleton className="h-14 w-44 rounded-xl" />
+                <Skeleton className="h-14 w-36 rounded-xl" />
+              </div>
             ) : !user ? (
               <>
                 <Link
@@ -69,14 +75,14 @@ const HeroSection = () => {
                   href="/feed"
                   className="flex items-center gap-2 rounded-xl bg-primary-color px-8 py-4 font-semibold text-primary-foreground shadow-lg shadow-primary-color/20 transition hover:-translate-y-1 hover:bg-primary-hover"
                 >
-                 {t("exploreFeed")}
+                  {t("exploreFeed")}
                   <Newspaper size={19} />
                 </Link>
                 <Link
-                  href="/feed"
+                  href="/ai-chat"
                   className="flex items-center gap-2 rounded-xl bg-primary-color px-8 py-4 font-semibold text-primary-foreground shadow-lg shadow-primary-color/20 transition hover:-translate-y-1 hover:bg-primary-hover"
                 >
-                 {t("askAi")}
+                  {t("askAi")}
                   <Sparkles size={19} />
                 </Link>
               </>

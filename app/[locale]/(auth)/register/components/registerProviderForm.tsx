@@ -1,7 +1,11 @@
 "use client";
 // store
 import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
+// thunks
 import { registerProvider } from "@/app/features/auth/auththunks";
+// services
+import categoryService from "@/app/services/category.service";
+
 // components
 import Button from "@/app/components/Ui/auth/button";
 import InputField from "@/app/components/Ui/auth/inputField";
@@ -18,10 +22,7 @@ import {
 } from "lucide-react";
 // support data
 import { cityLocations, cities } from "../../../../config/regionLocation";
-import {
-  Majors,
-  experianceYears,
-} from "../../../../config/providerSupportData";
+import { experianceYears } from "../../../../config/providerSupportData";
 // utils
 import { getUserLocation } from "@/app/utils/getCurrentLocation";
 import showToast from "@/app/utils/showToast";
@@ -29,11 +30,14 @@ import showToast from "@/app/utils/showToast";
 import { providerSchema } from "@/app/validation/auth.schema";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import {  VistorCategory } from "@/app/types/category";
 
 const RegisterProviderForm = () => {
+  const [Majors, setMajors] = useState<VistorCategory[] | null>(null);
+
   const t = useTranslations("Auth.register.providerForm");
   const tCustomer = useTranslations("Auth.register.customerForm");
   const tCommon = useTranslations("Auth.common");
@@ -70,6 +74,15 @@ const RegisterProviderForm = () => {
     confirmPassword: "",
     acceptTerms: false,
   });
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const { data } = await categoryService.getAllCategories();
+        setMajors(data);
+      } catch (error) {}
+    })();
+  }, [dispatch]);
 
   const handelChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -454,13 +467,14 @@ const RegisterProviderForm = () => {
                   <option value="" disabled>
                     {t("selectSpecialization")}
                   </option>
-                  {Majors.map((m) => (
-                    <option key={m.value} value={m.value}>
-                      {tMajors.has(m.label.toLowerCase())
-                        ? tMajors(m.label.toLowerCase())
-                        : m.label}
-                    </option>
-                  ))}
+                  {Majors &&
+                    Majors.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {tMajors.has(m.name.toLowerCase())
+                          ? tMajors(m.name.toLowerCase())
+                          : m.name}
+                      </option>
+                    ))}
                 </select>
 
                 {providerErrorForm.majorError ? (

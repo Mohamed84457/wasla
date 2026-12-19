@@ -66,6 +66,7 @@ function shouldSkipRefresh(url = ""): boolean {
   const excludedPaths = [
     "/login",
     "/register",
+    "/register/provider",
     "/refresh",
     "/reset-password",
     "/forgot-password",
